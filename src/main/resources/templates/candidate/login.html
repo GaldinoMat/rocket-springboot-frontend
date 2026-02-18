@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Candidate Login</title>
+</head>
+<body class="bg-gray-900 h-screen items-center flex justify-center">
+<form class="flex gap-24 items-center" method="post" th:action="@{/candidate/signIn}">
+    <div class="text-white max-w-80 text-4xl">Candidate form</div>
+    <div class="space-y-4 bg-zinc-950 rounded-md p-20 flex flex-col">
+        <label for="userName">
+            <input
+                    class="bg-gray-50 text-gray-900 rounded text-sx w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2" id="userName" name="userName" placeholder="User"
+                    type="text"
+            >
+        </label>
+        <label for="password">
+            <input
+                    class="bg-gray-50 text-gray-900 rounded text-sx w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2" id="password" name="password" placeholder="Password"
+                    type="password"
+            >
+        </label>
+        <button class="bg-green-900 w-96 p-4 rounded text-white hover:bg-green-700">Enter</button>
+        <p class="block text-center text-red-400 underline underline-offset-2" th:if="${error_message}"
+           th:text="${error_message}"></p>
+        <a href="/candidate/create" class="block text-center text-green-700 underline underline-offset-2 hover:text-green-600">Create your account</a>
+    </div>
+</form>
+</body>
+</html>

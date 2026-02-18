@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Available Jobs</title>
+</head>
+
+<body class="bg-gray-900">
+<nav class="bg-gray-800">
+    <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+        <div class="relative flex h-16 items-center justify-start text-white">
+            <div class="space-x-4">
+                <a href="/candidate/profile">Profile</a>
+                <a class="bg-gray-900 rounded-md px-3 py-2" href="/candidate/jobs">Jobs</a>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div class="container mx-auto mt-24 text-center">
+    <form>
+        <label for="filter">
+            <input class="bg-gray-50 text-gray-500 rounded w-96 p-3 focus:outline-none" id="filter" name="filter"
+                   placeholder="Search a job opening"
+                   type="text"/>
+        </label>
+
+        <button class="bg-green-600 hover:bg-green-500 text-white w-24 p-3 ml-2 rounded">Search</button>
+    </form>
+
+    <div class="max-w-md mx-auto mt-10">
+        <form th:action="@{/candidate/jobs/apply}" method="post">
+            <div class="text-white bg-gray-800 rounded-lg p-4 mb-4 shadow-md text-justify" th:each="job: ${jobs}">
+                <input type="hidden" name="jobId" th:value="${job.id}"/>
+                <h3 class="font-bold" th:text="${job.description}"></h3>
+                <span class="block" th:text="${job.level}"></span>
+                <span class="mt-4 block font-bold">Benefits</span>
+                <span class="block" th:text="${job.benefits}"></span>
+                <button class="bg-gray-500 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded mt-4">Apply</button>
+                <a href="/candidate/create"></a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

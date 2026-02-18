@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Candidate Registration</title>
+</head>
+
+<body class="bg-gray-900 h-screen items-center flex justify-center">
+<form action="" class="flex gap-24" id="submitForm" method="post" th:action="@{/candidate/create}"
+      th:object="${candidate}">
+    <div class="flex flex-col gap-4 bg-zinc-950 rounded-md p-10">
+        <h2 class="text-white">Register for free</h2>
+        <label>
+            <input class="bg-gray-50 text-gray-900 text-xd rounded w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2" name="username" placeholder="Username"
+                   th:field="*{userName}"
+                   type="text">
+        </label>
+        <label>
+            <input
+                    class="bg-gray-50 text-gray-900 text-xd rounded w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2"
+                    name="name"
+                    placeholder="Name"
+                    th:field="*{name}"
+                    type="text">
+        </label>
+        <label>
+            <input
+                    class="bg-gray-50 text-gray-900 text-xd rounded w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2"
+                    name="email"
+                    placeholder="E-mail"
+                    th:field="*{email}"
+                    type="email">
+        </label>
+        <label>
+            <input
+                    class="bg-gray-50 text-gray-900 text-xd rounded w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2"
+                    id="password"
+                    name="password" placeholder="Password"
+                    th:field="*{password}"
+                    type="password">
+        </label>
+        <label>
+            <input
+                    class="bg-gray-50 text-gray-900 text-xd rounded w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2"
+                    id="confirmPassword" name="confirmPassword"
+                    placeholder="Confirm your password"
+                    type="password">
+        </label>
+        <label>
+            <textarea
+                    class="bg-gray-50 text-gray-900 text-xd rounded w-96 block p-3 focus:outline-none focus:ring-green-600 focus:ring-2"
+                    name="description"
+                    placeholder="Please enter a short description"
+                    th:field="*{description}"></textarea>
+        </label>
+
+        <p class="block text-center text-red-400 underline underline-offset-2" th:if="${error_message}"
+           th:text="${error_message}"></p>
+        <p class="text-red-400 hidden text-center underline underline-offset-2" id="password_error">Passwords do not
+            match</p>
+        <button class="bg-green-900 w-96 p-4 rounded text-white hover:bg-green-700">Register</button>
+        <p class="mt-4 text-white">
+            Already have an account? <a href="/candidate/login" class="text-center text-green-700  hover:text-green-600">Login here</a>
+        </p>
+    </div>
+    <div class="text-white max-w-80 text-6xl flex items-center">
+        Management
+    </div>
+</form>
+</body>
+
+<script>
+    document.getElementById("submitForm").addEventListener("submit", (event) => {
+        var password = document.getElementById("password").value
+        var confirmPassword = document.getElementById("confirmPassword").value
+
+        if (password !== confirmPassword){
+            document.getElementById("password_error").classList.remove("hidden")
+            event.preventDefault()
+        }
+    })
+</script>
+</html>
